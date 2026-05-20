@@ -46,14 +46,13 @@ html, body, [class*="css"] {
     color: var(--ink) !important;
 }
 
-/* ── FIX: Force ALL main-area text to dark ink (prevents Streamlit dark-mode bleed) ── */
+/* ── FIX: Force ALL main-area text to dark ink ── */
 .main .block-container,
 .main .block-container * {
     color: #1a1410;
 }
 
-/* ── FIX: Widget labels — Streamlit renders these as near-white in dark mode ── */
-/* Covers: text inputs, number inputs, selectboxes, sliders, all label elements */
+/* ── FIX: Widget labels ── */
 .main label,
 .main label p,
 .main label span,
@@ -116,7 +115,7 @@ html, body, [class*="css"] {
     background: #ffffff !important;
 }
 
-/* ── FIX: Title h1 — Streamlit overrides heading color to near-white ── */
+/* ── FIX: Title headings ── */
 .main .block-container h1,
 .main .block-container h2,
 .main .block-container h3,
@@ -124,7 +123,7 @@ html, body, [class*="css"] {
     color: #1a1410 !important;
 }
 
-/* ── FIX: Expander header — dark background bleed ── */
+/* ── FIX: Expander header ── */
 [data-testid="stExpander"],
 [data-testid="stExpander"] > details,
 [data-testid="stExpander"] > details > summary {
@@ -141,12 +140,11 @@ html, body, [class*="css"] {
     color: #1a1410 !important;
     fill: #1a1410 !important;
 }
-/* Expander body */
 [data-testid="stExpander"] > details > div {
     background: rgba(250,247,242,.97) !important;
 }
 
-/* ── FIX: Main area inputs (inside expanders) — dark bg bleed ── */
+/* ── FIX: Main area inputs ── */
 .main [data-testid="stTextInput"] input,
 .main [data-testid="stNumberInput"] input {
     background: #ffffff !important;
@@ -172,7 +170,6 @@ html, body, [class*="css"] {
 .main [data-baseweb="select"] div {
     color: #1a1410 !important;
 }
-/* Dropdown list items */
 [data-baseweb="popover"] [role="option"],
 [data-baseweb="menu"] li {
     background: #faf7f2 !important;
@@ -182,7 +179,7 @@ html, body, [class*="css"] {
     background: rgba(194,113,79,.1) !important;
 }
 
-/* ── FIX: Main area slider labels and values ── */
+/* ── FIX: Main area slider ── */
 .main [data-testid="stSlider"] label,
 .main [data-testid="stSlider"] p,
 .main [data-testid="stSlider"] span {
@@ -190,24 +187,19 @@ html, body, [class*="css"] {
     font-family: 'DM Mono', 'Courier New', monospace !important;
     font-size: .72rem !important;
 }
-/* Slider track fill */
-.main [data-testid="stSlider"] [data-baseweb="slider"] div[role="progressbar"],
-.main [data-testid="stSlider"] [data-baseweb="slider"] div[style*="background"] {
-    background: #c2714f !important;
-}
 .main [data-testid="stSlider"] [role="slider"] {
     background: #c9a84c !important;
     border-color: #c9a84c !important;
 }
 
-/* ── FIX: Streamlit markdown text in main area ── */
+/* ── FIX: Streamlit markdown text ── */
 .main .stMarkdown p,
 .main .stMarkdown span,
 .main .stMarkdown div {
     color: #1a1410 !important;
 }
 
-/* ── Background: image visible at 45% opacity, lighter overlay ── */
+/* ── Background ── */
 .stApp {
     background-color: #f0ebe0 !important;
     background-image:
@@ -220,7 +212,36 @@ html, body, [class*="css"] {
     min-height: 100vh;
 }
 
-/* ── Sidebar ── */
+/* ══════════════════════════════════════════════
+   SIDEBAR FIX — Force sidebar always visible
+   ══════════════════════════════════════════════ */
+[data-testid="stSidebar"],
+section[data-testid="stSidebar"] {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    min-width: 21rem !important;
+    width: 21rem !important;
+    transform: none !important;
+    position: relative !important;
+    left: 0 !important;
+}
+
+section[data-testid="stSidebar"] > div:first-child {
+    display: block !important;
+    visibility: visible !important;
+    width: 21rem !important;
+    min-width: 21rem !important;
+}
+
+/* Hide the collapse arrow button so it can't be accidentally hidden */
+[data-testid="stSidebar"] [data-testid="baseButton-headerNoPadding"],
+[data-testid="stSidebar"] button[kind="headerNoPadding"],
+button[data-testid="collapsedControl"] {
+    display: none !important;
+}
+
+/* ── Sidebar styling ── */
 [data-testid="stSidebar"] {
     background: #1a1410 !important;
     border-right: 1px solid rgba(201,168,76,.25) !important;
@@ -236,7 +257,15 @@ html, body, [class*="css"] {
     text-transform: uppercase !important;
     color: #a09890 !important;
 }
-/* Sidebar input text visible — scoped so .main rules don't override */
+[data-testid="stSidebar"] [data-testid="stWidgetLabel"],
+[data-testid="stSidebar"] [data-testid="stWidgetLabel"] p {
+    color: #c8bfb5 !important;
+    font-family: 'DM Mono', 'Courier New', monospace !important;
+    font-size: .72rem !important;
+    letter-spacing: .1em !important;
+    text-transform: uppercase !important;
+    font-weight: 600 !important;
+}
 [data-testid="stSidebar"] [data-testid="stNumberInput"] input,
 [data-testid="stSidebar"] [data-testid="stTextInput"] input {
     color: #faf7f2 !important;
@@ -245,9 +274,25 @@ html, body, [class*="css"] {
     border-bottom: 2px solid #c9a84c !important;
     border-radius: 0 !important;
 }
-/* Sidebar slider track */
+[data-testid="stSidebar"] [data-testid="stNumberInput"] button {
+    color: #faf7f2 !important;
+    background: rgba(255,255,255,.12) !important;
+    border: 1px solid rgba(201,168,76,.3) !important;
+}
 [data-testid="stSidebar"] [data-baseweb="slider"] [role="slider"] {
     background: #c9a84c !important;
+    border-color: #c9a84c !important;
+}
+[data-testid="stSidebar"] [data-testid="stTickBarMin"],
+[data-testid="stSidebar"] [data-testid="stTickBarMax"] {
+    color: #7a6e62 !important;
+    font-size: .65rem !important;
+}
+[data-testid="stSidebar"] [data-testid="stThumbValue"] {
+    color: #faf7f2 !important;
+    background: rgba(30,24,18,.9) !important;
+    border: 1px solid rgba(201,168,76,.4) !important;
+    font-weight: 600 !important;
 }
 
 /* ── Header ── */
@@ -361,8 +406,6 @@ html, body, [class*="css"] {
     color: #c2714f; border-radius: 3px; margin-bottom: 1rem;
 }
 
-/* Sidebar form inputs — handled by scoped sidebar rules above */
-
 /* ── Button ── */
 .stButton > button {
     background: #c2714f !important;
@@ -384,10 +427,8 @@ html, body, [class*="css"] {
     transform: translateY(-1px) !important;
 }
 
-/* ── Slider thumb ── */
+/* ── Slider thumb (global) ── */
 [data-testid="stSlider"] [role="slider"] { background: #c9a84c !important; }
-
-/* ── Expander (handled by specific selectors above) ── */
 
 /* ── Spinner ── */
 .stSpinner > div { color: #c2714f !important; }
@@ -677,11 +718,13 @@ with st.sidebar:
 # Header
 st.markdown("""
 <div class="pt-header">
-    <div class="pt-eyebrow">AI · Collaborative Filtering · Hybrid Engine</div>
     <h1 class="pt-title">Page<em>Turn</em></h1>
     <p class="pt-sub" id="rotating-quote">"So many books, so little time — let the machine decide."</p>
     <div class="pt-divider"></div>
 </div>
+""", unsafe_allow_html=True)
+
+st.components.v1.html("""
 <script>
 const _quotes = [
     "\u201cSo many books, so little time \u2014 let the machine decide.\u201d",
@@ -695,7 +738,7 @@ const _quotes = [
 ];
 let _qi = 0;
 function _rotateQuote() {
-    const el = document.getElementById('rotating-quote');
+    const el = window.parent.document.getElementById('rotating-quote');
     if (!el) return;
     el.style.opacity = '0';
     setTimeout(() => {
@@ -706,7 +749,7 @@ function _rotateQuote() {
 }
 setInterval(_rotateQuote, 4000);
 </script>
-""", unsafe_allow_html=True)
+""", height=0)
 
 # ── Load data ──
 with st.spinner("Loading library…"):
@@ -757,7 +800,7 @@ st.markdown(f"""
 """, unsafe_allow_html=True)
 
 # ── The User Storyboard ──
-with st.expander("🔍  The User Storyboard  —  Full dataset user breakdown", expanded=False):
+with st.expander("🔍  The User Storyboard", expanded=False):
 
     st.markdown("""
     <div style="font-family:'Playfair Display',Georgia,serif;font-size:1rem;font-weight:700;
@@ -895,7 +938,7 @@ with st.expander("🔍  The User Storyboard  —  Full dataset user breakdown", 
 
 
 # ── BookGalaxy Showcase ──
-with st.expander("📚  BookGalaxy Showcase  —  Popular books in dataset with covers", expanded=False):
+with st.expander("📚  BookGalaxy Showcase", expanded=False):
 
     st.markdown("""
     <div style="font-family:'Playfair Display',Georgia,serif;font-size:1rem;font-weight:700;
